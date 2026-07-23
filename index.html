@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tradesminted | Professional Trade Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-green: #1A3C2B;
+            --cream: #F5F1E6;
+            --gold: #D4AF37;
+            --warm-grey: #8B8680;
+            --light-grey: #E8E4D9;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-green);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* DYNAMIC ISLAND */
+        .island-wrapper {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: 95%;
+            max-width: 600px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .dynamic-island {
+            position: relative;
+            background: rgba(26, 60, 43, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 241, 230, 0.15);
+            border-radius: 999px;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 12px 40px rgba(26, 60, 43, 0.3);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .dynamic-island::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.6), transparent 50%, rgba(245, 241, 230, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .island-logo {
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .island-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+        .island-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: color 0.2s;
+        }
+        .island-links a:hover {
+            color: var(--gold);
+        }
+
+        .island-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .island-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(245, 241, 230, 0.1);
+            border: 1px solid rgba(245, 241, 230, 0.15);
+            color: var(--cream);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .island-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.1);
+        }
+        .island-btn.whatsapp-icon {
+            color: var(--gold);
+        }
+        .island-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .island-compact {
+            opacity: 0;
+            position: absolute;
+            right: 1rem;
+            color: var(--gold);
+            font-size: 0.8rem;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .island-wrapper.scrolled {
+            max-width: 200px;
+        }
+        .island-wrapper.scrolled .dynamic-island {
+            padding: 0.6rem 1rem;
+        }
+        .island-wrapper.scrolled .island-links,
+        .island-wrapper.scrolled .island-actions {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+        .island-wrapper.scrolled .island-compact {
+            opacity: 1;
+            position: static;
+            right: auto;
+        }
+
+        /* LIQUID GLASS */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: rotate(30deg);
+            animation: shimmer 6s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(30deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(30deg);
+            }
+        }
+
+        /* BACKGROUND ORBS */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: float 12s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--dark-green), transparent);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--gold), transparent);
+            bottom: 10%;
+            right: -10%;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--dark-green), transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: -8s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -40px) scale(1.05);
+            }
+            50% {
+                transform: translate(-20px, 30px) scale(0.95);
+            }
+            75% {
+                transform: translate(20px, 20px) scale(1.02);
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            color: var(--dark-green);
+        }
+        .hero p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--warm-grey);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        .trust-badge {
+            padding: 1.5rem 2rem;
+            min-width: 160px;
+        }
+        .trust-badge-number {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 0.25rem;
+        }
+        .trust-badge-label {
+            font-size: 0.8rem;
+            color: var(--warm-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background-color: var(--dark-green);
+            color: var(--cream);
+            box-shadow: 0 8px 24px rgba(26, 60, 43, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px rgba(26, 60, 43, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(26, 60, 43, 0.05);
+            color: var(--dark-green);
+            border: 1px solid rgba(26, 60, 43, 0.2);
+        }
+        .btn-secondary:hover {
+            background: var(--dark-green);
+            color: var(--cream);
+            transform: translateY(-3px);
+        }
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* SECTIONS */
+        .services-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .section-header h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.8rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--warm-grey);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 24px 48px rgba(26, 60, 43, 0.12);
+        }
+        .service-card h3,
+        .service-card p,
+        .service-list {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        .service-card h3 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.6rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            color: var(--warm-grey);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .service-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--warm-grey);
+        }
+        .service-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            gap: 0.75rem;
+        }
+        .service-list li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* PROCESS */
+        .process-section {
+            padding: 6rem 2rem;
+            margin: 0;
+        }
+        .process-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .process-card {
+            padding: 3rem;
+        }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        .process-step {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .process-step:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-5px);
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--white);
+            font-family: 'Crimson Text', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        .process-step h4 {
+            font-size: 1.1rem;
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+        }
+        .process-step p {
+            font-size: 0.95rem;
+            color: var(--warm-grey);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .testimonial {
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .testimonial:hover {
+            transform: translateY(-8px);
+        }
+        .stars {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--warm-grey);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark-green);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--warm-grey);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CONTACT CTA */
+        .contact-cta {
+            padding: 6rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--dark-green) 0%, #0f2818 100%);
+            z-index: -2;
+        }
+        .contact-cta::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            z-index: -1;
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        .contact-cta h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--cream);
+        }
+        .contact-cta p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: rgba(245, 241, 230, 0.9);
+        }
+        .btn-light {
+            background-color: var(--gold);
+            color: var(--dark-green);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+        .btn-light:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 32px rgba(212, 175, 55, 0.4);
+        }
+        .btn-outline {
+            background: rgba(245, 241, 230, 0.08);
+            color: var(--cream);
+            border: 1px solid rgba(245, 241, 230, 0.3);
+        }
+        .btn-outline:hover {
+            background: rgba(245, 241, 230, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--cream);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        /* DOWNLOAD BUTTON — floating */
+        .download-fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 999px;
+            background: var(--dark-green);
+            color: var(--cream);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 12px 32px rgba(26, 60, 43, 0.4);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            background: rgba(26, 60, 43, 0.85);
+        }
+        .download-fab:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 20px 40px rgba(26, 60, 43, 0.5);
+            background: var(--dark-green);
+            border-color: var(--gold);
+        }
+        .download-fab svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .download-fab span {
+            white-space: nowrap;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .trust-badges {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            .cta-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .island-links {
+                display: none;
+            }
+            .download-fab {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                padding: 0.7rem 1.2rem;
+                font-size: 0.8rem;
+            }
+            .download-fab span {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="island-wrapper" id="island">
+        <div class="dynamic-island">
+            <span class="island-logo">TRADESMINTED</span>
+            <nav class="island-links">
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#testimonials">Reviews</a>
+            </nav>
+            <div class="island-actions">
+                <a href="https://wa.me/447570474900?text=Hi%20Tradesminted,%20I'd%20like%20a%20free%20quote%20for%20my%20project" class="island-btn whatsapp-icon" target="_blank" title="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.669.149-.198.297-.768.966-.942 1.165-.173.199-.347.224-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.174.198-.298.298-.472.099-.174.05-.323-.025-.472-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.521.074-.794.373-.273.298-1.045 1.022-1.045 2.495 0 1.473 1.07 2.896 1.22 3.089.149.194 2.105 3.215 5.101 4.506.71.306 1.263.49 1.695.625.712.227 1.36.195 1.869.118.57-.085 1.758-.72 2.005-1.337.247-.617.247-1.145.173-1.255-.074-.11-.272-.174-.57-.324zM12.002 0C5.375 0 0 5.372 0 12.002c0 2.114.55 4.14 1.59 5.955L0 24l6.202-1.548a11.936 11.936 0 005.8 1.548c6.627 0 12.002-5.373 12.002-12.002C24.004 5.372 18.629 0 12.002 0zm0 21.998a9.944 9.944 0 01-5.073-1.396l-.364-.217-4.19 1.047 1.114-4.08-.236-.376a9.95 9.95 0 119.949 9.95v.072z"/>
+                    </svg>
+                </a>
+                <a href="tel:07570474900" class="island-btn" title="Call">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2a.996.996 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1v3.5c0 .55-.45 1-1 1C10.4 21 3 13.6 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.09.28.04.58-.24 1.01l-2.2 2.2z"/>
+                    </svg>
+                </a>
+            </div>
+            <span class="island-compact">Get Quote</span>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">Trusted Local Tradespeople</div>
+                <h1>Quality Craftsmanship, Done Right the First Time</h1>
+                <p>Professional plumbing, electrical, and carpentry services for homes and businesses across the region. We take pride in every detail—because your space deserves better.</p>
+
+                <div class="trust-badges">
+                    <div class="trust-badge glass-card">
+                        <div class="trust-badge-number">50+</div>
+                        <div class="trust-badge-label">Projects Completed</div>
+                    </div>
+                    <div class="trust-badge glass-card">
+                        <div class="trust-badge-number">12</div>
+                        <div class="trust-badge-label">Years Experience</div>
+                    </div>
+                    <div class="trust-badge glass-card">
+                        <div class="trust-badge-number">4.9★</div>
+                        <div class="trust-badge-label">Average Rating</div>
+                    </div>
+                </div>
+
+                <div class="cta-group">
+                    <a href="https://wa.me/447570474900?text=Hi%20Tradesminted,%20I'd%20like%20a%20free%20quote%20for%20my%20project" class="btn btn-primary" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.669.149-.198.297-.768.966-.942 1.165-.173.199-.347.224-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.174.198-.298.298-.472.099-.174.05-.323-.025-.472-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.521.074-.794.373-.273.298-1.045 1.022-1.045 2.495 0 1.473 1.07 2.896 1.22 3.089.149.194 2.105 3.215 5.101 4.506.71.306 1.263.49 1.695.625.712.227 1.36.195 1.869.118.57-.085 1.758-.72 2.005-1.337.247-.617.247-1.145.173-1.255-.074-.11-.272-.174-.57-.324zM12.002 0C5.375 0 0 5.372 0 12.002c0 2.114.55 4.14 1.59 5.955L0 24l6.202-1.548a11.936 11.936 0 005.8 1.548c6.627 0 12.002-5.373 12.002-12.002C24.004 5.372 18.629 0 12.002 0zm0 21.998a9.944 9.944 0 01-5.073-1.396l-.364-.217-4.19 1.047 1.114-4.08-.236-.376a9.95 9.95 0 119.949 9.95v.072z"/>
+                        </svg>
+                        Get a Free Quote
+                    </a>
+                    <a href="tel:07570474900" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2a.996.996 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1v3.5c0 .55-.45 1-1 1C10.4 21 3 13.6 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.09.28.04.58-.24 1.01l-2.2 2.2z"/>
+                        </svg>
+                        Call 07570 474900
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <div class="section-header">
+                <div class="section-label">What We Offer</div>
+                <h2>Expert Trade Services</h2>
+                <p>Each service handled by experienced professionals with an attention to detail that shows in every job.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card glass-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Plumbing</h3>
+                    <p>From leaks to full installations, we handle it with precision and care.</p>
+                    <ul class="service-list">
+                        <li>Emergency repairs</li>
+                        <li>Pipe installation</li>
+                        <li>Boiler servicing</li>
+                        <li>Drain cleaning</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical</h3>
+                    <p>Safe, certified electrical work that meets all regulations and standards.</p>
+                    <ul class="service-list">
+                        <li>Fault finding</li>
+                        <li>New installations</li>
+                        <li>Testing & certification</li>
+                        <li>Rewiring services</li>
+                    </ul>
+                </div>
+
+                <div class="service-card glass-card">
+                    <div class="service-icon"></div>
+                    <h3>Carpentry</h3>
+                    <p>Custom woodwork and fittings built to last and look exceptional.</p>
+                    <ul class="service-list">
+                        <li>Bespoke cabinetry</li>
+                        <li>Door & window fitting</li>
+                        <li>Structural repairs</li>
+                        <li>Joinery work</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="process-section">
+            <div class="process-container">
+                <div class="section-header">
+                    <div class="section-label">Our Approach</div>
+                    <h2>How We Work</h2>
+                    <p>A straightforward process designed around your schedule and needs.</p>
+                </div>
+
+                <div class="process-card glass-card">
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h4>Get in Touch</h4>
+                            <p>Contact us via WhatsApp, phone, or email with details of your project.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h4>Free Assessment</h4>
+                            <p>We visit your property to evaluate the work and discuss your needs.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h4>Transparent Quote</h4>
+                            <p>You receive a detailed quote with no hidden fees or surprises.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h4>Quality Work</h4>
+                            <p>Our team completes the job to the highest standard on your timeline.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials-section">
+            <div class="section-header">
+                <div class="section-label">Client Stories</div>
+                <h2>Trusted by Local Customers</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial glass-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Incredibly professional and thorough. They identified issues we hadn't noticed and explained everything clearly. Best trades people I've worked with."</p>
+                    <div class="testimonial-author">Sarah Mitchell</div>
+                    <div class="testimonial-role">Homeowner, Bristol</div>
+                </div>
+
+                <div class="testimonial glass-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Completed the electrical work ahead of schedule and within budget. They left the site spotless. Highly recommended for any business."</p>
+                    <div class="testimonial-author">James Park</div>
+                    <div class="testimonial-role">Business Owner, Bath</div>
+                </div>
+
+                <div class="testimonial glass-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The carpentry work is exceptional—attention to detail, quality materials, and they treated our home with respect. Will definitely call them again."</p>
+                    <div class="testimonial-author">Emma Chen</div>
+                    <div class="testimonial-role">Homeowner, Wells</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-cta">
+            <h2>Ready to Get Started?</h2>
+            <p>No pressure, no obligation. Let's talk about your project and what we can do to help.</p>
+            <div class="cta-group">
+                <a href="https://wa.me/447570474900?text=Hi%20Tradesminted,%20I'd%20like%20a%20free%20quote%20for%20my%20project" class="btn btn-light" target="_blank">
+                    Message on WhatsApp
+                </a>
+                <a href="tel:07570474900" class="btn btn-outline">
+                    Call Now
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Tradesminted. All rights reserved.</p>
+            <p>Fully insured • DBS checked • All work guaranteed</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING DOWNLOAD BUTTON -->
+    <button class="download-fab" id="downloadBtn" aria-label="Download this page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Download Page</span>
+    </button>
+
+    <script>
+        // Island scroll effect
+        const island = document.getElementById('island');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                island.classList.add('scrolled');
+            } else {
+                island.classList.remove('scrolled');
+            }
+        });
+
+        // Download functionality
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            // Get the full HTML of the current page
+            const doctype = '<!DOCTYPE html>\n';
+            const html = document.documentElement.outerHTML;
+            const fullPage = doctype + html;
+
+            // Create a Blob with the HTML content
+            const blob = new Blob([fullPage], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            // Create a temporary anchor element and trigger download
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Tradesminted_Landing_Page.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            // Clean up
+            setTimeout(() => URL.revokeObjectURL(url), 150);
+
+            // Brief feedback
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <span>Saved!</span>
+            `;
+            btn.style.borderColor = 'var(--gold)';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.borderColor = 'rgba(212,175,55,0.3)';
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>
